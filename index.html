@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MDARK7 GAMES</title>
+
+<style>
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background: #080808;
+    color: white;
+    font-family: Arial, sans-serif;
+}
+
+header {
+    background: #111;
+    padding: 20px 7%;
+    border-bottom: 2px solid #e50925;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-size: 27px;
+    font-weight: bold;
+}
+
+.logo span {
+    color: #e50925;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin-right: 18px;
+}
+
+.hero {
+    padding: 75px 8%;
+    background: radial-gradient(circle at top right, #59000f, #080808 65%);
+}
+
+.hero h1 {
+    font-size: 48px;
+    margin-bottom: 15px;
+}
+
+.hero h1 span {
+    color: #e50925;
+}
+
+.hero p {
+    color: #bbb;
+    line-height: 2;
+    margin-bottom: 20px;
+}
+
+button {
+    background: #e50925;
+    border: none;
+    color: white;
+    padding: 12px 22px;
+    border-radius: 7px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #ff3048;
+}
+
+main {
+    padding: 35px 7%;
+}
+
+h2 {
+    border-right: 4px solid #e50925;
+    padding-right: 12px;
+    margin-bottom: 25px;
+}
+
+.search {
+    width: 100%;
+    padding: 14px;
+    background: #151515;
+    border: 1px solid #333;
+    border-radius: 8px;
+    color: white;
+    margin-bottom: 25px;
+    outline: none;
+}
+
+.games {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(210px,1fr));
+    gap: 20px;
+}
+
+.game {
+    background: #141414;
+    border: 1px solid #292929;
+    border-radius: 12px;
+    overflow: hidden;
+    transition: .3s;
+}
+
+.game:hover {
+    transform: translateY(-6px);
+    border-color: #e50925;
+}
+
+.game-image {
+    height: 140px;
+    background: linear-gradient(135deg,#42000c,#171717);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 55px;
+}
+
+.game-info {
+    padding: 17px;
+}
+
+.game-info h3 {
+    margin-bottom: 10px;
+}
+
+.game-info p {
+    color: #999;
+    font-size: 13px;
+    margin-bottom: 15px;
+}
+
+.modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: #000e;
+    align-items: center;
+    justify-content: center;
+    padding: 15px;
+    z-index: 10;
+}
+
+.modal-content {
+    background: #151515;
+    padding: 25px;
+    border-radius: 12px;
+    width: 100%;
+    max-width: 420px;
+    text-align: center;
+}
+
+.board {
+    display: grid;
+    grid-template-columns: repeat(3,80px);
+    justify-content: center;
+    gap: 8px;
+    margin: 20px;
+}
+
+.cell {
+    height: 80px;
+    background: #292929;
+    color: white;
+    font-size: 30px;
+    border: 1px solid #555;
+    border-radius: 8px;
+}
+
+footer {
+    text-align: center;
+    padding: 25px;
+    color: #777;
+    border-top: 1px solid #222;
+    margin-top: 40px;
+}
+
+footer span {
+    color: #e50925;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">MDARK<span>7</span></div>
+    <nav>
+        <a href="#home">الرئيسية</a>
+        <a href="#games">الألعاب</a>
+    </nav>
+</header>
+
+<section class="hero" id="home">
+    <h1>مرحباً بك في <span>MDARK7</span></h1>
+    <p>
+        عالم الألعاب الأونلاين بين يديك.
+        استمتع بمجموعة من الألعاب المجانية مباشرة من المتصفح.
+    </p>
+    <button onclick="document.getElementById('games').scrollIntoView({behavior:'smooth'})">
+        اكتشف الألعاب
+    </button>
+</section>
+
+<main id="games">
+
+<h2>مكتبة الألعاب</h2>
+
+<input
+    class="search"
+    id="search"
+    placeholder="ابحث عن لعبة..."
+    oninput="searchGames()"
+>
+
+<div class="games" id="gamesList">
+
+<div class="game" data-name="اكس او">
+    <div class="game-image">❌⭕</div>
+    <div class="game-info">
+        <h3>إكس أو</h3>
+        <p>تحدى الكمبيوتر في لعبة إكس أو.</p>
+        <button onclick="openXO()">العب الآن</button>
+    </div>
+</div>
+
+<div class="game" data-name="حجر ورقة مقص">
+    <div class="game-image">✊✋✌️</div>
+    <div class="game-info">
+        <h3>حجر ورقة مقص</h3>
+        <p>اختبر حظك ضد الكمبيوتر.</p>
+        <button onclick="openRPS()">العب الآن</button>
+    </div>
+</div>
+
+<div class="game" data-name="خمن الرقم">
+    <div class="game-image">🔢</div>
+    <div class="game-info">
+        <h3>خمن الرقم</h3>
+        <p>حاول معرفة الرقم السري.</p>
+        <button onclick="openNumber()">العب الآن</button>
+    </div>
+</div>
+
+<div class="game" data-name="ملك النقر">
+    <div class="game-image">⚡</div>
+    <div class="game-info">
+        <h3>ملك النقر</h3>
+        <p>اجمع أكبر عدد من النقرات.</p>
+        <button onclick="openClick()">العب الآن</button>
+    </div>
+</div>
+
+</div>
+</main>
+
+<div class="modal" id="modal">
+    <div class="modal-content">
+        <h2 id="gameTitle">اللعبة</h2>
+        <div id="gameArea"></div>
+        <br>
+        <button onclick="closeGame()">إغلاق</button>
+    </div>
+</div>
+
+<footer>
+    صنع بواسطة <span>MDARK7</span> © 2026
+</footer>
+
+<script>
+const modal = document.getElementById("modal");
+const area = document.getElementById("gameArea");
+const title = document.getElementById("gameTitle");
+
+function openGame(name, html) {
+    title.textContent = name;
+    area.innerHTML = html;
+    modal.style.display = "flex";
+}
+
+function closeGame() {
+    modal.style.display = "none";
+    area.innerHTML = "";
+}
+
+function searchGames() {
+    let value = document.getElementById("search").value.trim();
+    document.querySelectorAll(".game").forEach(game => {
+        game.style.display =
+            game.dataset.name.includes(value) ? "" : "none";
+    });
+}
+
+/* لعبة إكس أو */
+function openXO() {
+    let board = Array(9).fill("");
+    let finished = false;
+
+    openGame("إكس أو", `
+        <p id="xoStatus">دورك X</p>
+        <div class="board">
+            ${board.map((_,i)=>`<button class="cell" data-i="${i}"></button>`).join("")}
+        </div>
+        <button onclick="openXO()">إعادة اللعب</button>
+    `);
+
+    function win(p) {
+        return [
+            [0,1,2],[3,4,5],[6,7,8],
+            [0,3,6],[1,4,7],[2,5,8],
+            [0,4,8],[2,4,6]
+        ].some(line => line.every(i => board[i] === p));
+    }
+
+    function render() {
+        area.querySelectorAll(".cell").forEach((b,i) => {
+            b.textContent = board[i];
+        });
+    }
+
+    function check() {
+        if (win("X")) {
+            finished = true;
+            document.getElementById("xoStatus").textContent = "مبروك! فزت 🎉";
+            return true;
+        }
+        if (win("O")) {
+            finished = true;
+            document.getElementById("xoStatus").textContent = "الكمبيوتر فاز!";
+            return true;
+        }
+        if (board.every(Boolean)) {
+            finished = true;
+            document.getElementById("xoStatus").textContent = "تعادل!";
+            return true;
+        }
+        return false;
+    }
+
+    area.querySelectorAll(".cell").forEach(b => {
+        b.onclick = () => {
+            let i = Number(b.dataset.i);
+            if (finished || board[i]) return;
+
+            board[i] = "X";
+            render();
+
+            if (check()) return;
+
+            let choices = board.map((v,i)=>v ? -1 : i).filter(i=>i>=0);
+            if (!choices.length) return;
+
+            let choice = choices[Math.floor(Math.random()*choices.length)];
+            board[choice] = "O";
+            render();
+            check();
+        };
+    });
+}
+
+/* حجر ورقة مقص */
+function openRPS() {
+    openGame("حجر ورقة مقص", `
+        <p id="rpsResult">اختر حركتك!</p>
+        <button onclick="playRPS('حجر')">✊ حجر</button>
+        <button onclick="playRPS('ورقة')">✋ ورقة</button>
+        <button onclick="playRPS('مقص')">✌️ مقص</button>
+    `);
+}
+
+function playRPS(user) {
+    let options = ["حجر","ورقة","مقص"];
+    let computer = options[Math.floor(Math.random()*3)];
+    let result;
+
+    if (user === computer) result = "تعادل!";
+    else if (
+        (user==="حجر" && computer==="مقص") ||
+        (user==="ورقة" && computer==="حجر") ||
+        (user==="مقص" && computer==="ورقة")
+    ) result = "أنت الفائز 🎉";
+    else result = "الكمبيوتر فاز!";
+
+    document.getElementById("rpsResult").textContent =
+        `أنت: ${user} | الكمبيوتر: ${computer} — ${result}`;
+}
+
+/* خمن الرقم */
+function openNumber() {
+    let secret = Math.floor(Math.random()*100)+1;
+
+    openGame("خمن الرقم", `
+        <p>خمن رقماً من 1 إلى 100</p>
+        <input id="guess" type="number" min="1" max="100"
+        style="padding:12px;width:100%;margin:15px 0;background:#222;color:white;border:1px solid #555">
+        <button onclick="checkNumber(${secret})">تحقق</button>
+        <p id="guessResult"></p>
+    `);
+}
+
+function checkNumber(secret) {
+    let value = Number(document.getElementById("guess").value);
+    let result = document.getElementById("guessResult");
+
+    if (!Number.isInteger(value) || value < 1 || value > 100) {
+        result.textContent = "اكتب رقماً من 1 إلى 100";
+    } else if (value === secret) {
+        result.textContent = "أحسنت! عرفت الرقم 🎉";
+    } else if (value < secret) {
+        result.textContent = "الرقم أكبر من تخمينك";
+    } else {
+        result.textContent = "الرقم أصغر من تخمينك";
+    }
+}
+
+/* ملك النقر */
+function openClick() {
+    openGame("ملك النقر", `
+        <h1 id="score">0</h1>
+        <p id="time">10 ثوانٍ</p>
+        <button id="tap" disabled>اضغط بسرعة!</button>
+        <br><br>
+        <button onclick="startClick()">ابدأ</button>
+        <p id="clickResult"></p>
+    `);
+}
+
+let clickScore = 0;
+let clickTimer = null;
+
+function startClick() {
+    clearInterval(clickTimer);
+    clickScore = 0;
+    let time = 10;
+
+    document.getElementById("score").textContent = 0;
+    document.getElementById("time").textContent = "10 ثوانٍ";
+    document.getElementById("clickResult").textContent = "";
+    document.getElementById("tap").disabled = false;
+
+    document.getElementById("tap").onclick = () => {
+        document.getElementById("score").textContent = ++clickScore;
+    };
+
+    clickTimer = setInterval(() => {
+        time--;
+        document.getElementById("time").textContent = time+" ثوانٍ";
+
+        if (time <= 0) {
+            clearInterval(clickTimer);
+            document.getElementById("tap").disabled = true;
+            document.getElementById("clickResult").textContent =
+                "انتهى الوقت! نتيجتك: "+clickScore;
+        }
+    },1000);
+}
+</script>
+
+</body>
+</html>
